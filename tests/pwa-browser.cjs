@@ -18,7 +18,7 @@ const server = http.createServer(async (req, res) => {
     const filename = path.resolve(root, name);
     if (!filename.startsWith(root + path.sep) || /(?:^|[\\/])\./.test(name) || name.startsWith('documents-reference')) { res.writeHead(403).end(); return; }
     let body = await fs.readFile(filename);
-    if (serveUpdate && name === 'sw.js') body = Buffer.from(body.toString().replace("CACHE_PREFIX + 'v1.1.0'", "CACHE_PREFIX + 'v1.1.1-test'"));
+    if (serveUpdate && name === 'sw.js') body = Buffer.from(body.toString().replace("CACHE_PREFIX + 'v1.1.1'", "CACHE_PREFIX + 'v1.1.2-test'"));
     res.writeHead(200, { 'Content-Type': types[path.extname(filename)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(body);
   } catch { res.writeHead(404).end(); }
@@ -41,6 +41,28 @@ const server = http.createServer(async (req, res) => {
       await page.locator('#summary[data-done="true"]').waitFor();
       assert.equal(await page.locator('#summary').getAttribute('data-failures'), '0');
       console.log(suffix + ': ' + await page.locator('#summary').textContent());
+    }
+    for (const suffix of ['', 'Code-secret-Mastermind.html']) {
+      await page.goto(base + suffix);
+      const slots = page.locator('.slot');
+      await slots.nth(0).focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator('.slot:focus').getAttribute('aria-label'), 'Pion 2 : sans couleur');
+      await page.keyboard.press('1');
+      assert.deepEqual(await slots.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label'))),
+        ['Pion 1 : sans couleur', 'Pion 2 : rouge', 'Pion 3 : sans couleur', 'Pion 4 : sans couleur'], 'K02 : Tab puis 1');
+      assert.equal(await page.locator('.slot:focus.selected').getAttribute('aria-label'), 'Pion 3 : sans couleur');
+
+      await page.goto(base + suffix + '?test=1');
+      await page.evaluate(() => window.codeSecretTest.startGame({ secret: ['rouge', 'rouge', 'bleu', 'vert'] }));
+      await slots.nth(0).focus();
+      for (const key of ['1', '2', '1', '3', 'ArrowLeft', 'ArrowRight', 'Enter']) await page.keyboard.press(key);
+      const state = await page.evaluate(() => window.codeSecretTest.getState());
+      assert.equal(state.attempts, 1);
+      assert.deepEqual(state.lastGuess, ['rouge', 'bleu', 'rouge', 'vert']);
+      assert.deepEqual(state.lastResult, { wellPlaced: 2, misplaced: 2 });
+      assert.equal(await page.locator('#counter').textContent(), '1 / 10 essais');
+      console.log((suffix || 'index.html') + ' : K02 et proposition au clavier conformes.');
     }
     await page.goto(base);
     await page.waitForFunction(() => document.getElementById('offline-status').textContent.includes('Jeu prêt hors ligne') && navigator.serviceWorker.controller);
@@ -118,9 +140,9 @@ const server = http.createServer(async (req, res) => {
     await page.goto('about:blank');
     await page.waitForTimeout(1000);
     await page.goto(base);
-    await page.waitForFunction(async () => (await caches.keys()).some(name => name.endsWith('v1.1.1-test')) && !(await caches.keys()).some(name => name.endsWith('v1.1.0')));
+    await page.waitForFunction(async () => (await caches.keys()).some(name => name.endsWith('v1.1.2-test')) && !(await caches.keys()).some(name => name.endsWith('v1.1.1')));
     assert.ok(await page.evaluate(async () => (await caches.keys()).includes('autre-projet-temoin')));
-    assert.equal(await page.locator('.edition').textContent(), 'JEU DE LOGIQUE / v1.1.0');
+    assert.equal(await page.locator('.edition').textContent(), 'JEU DE LOGIQUE / v1.1.1');
     console.log('Mise à jour différée, partie préservée, ancien cache retiré, cache voisin conservé: OK; aucune erreur JavaScript');
     }
     assert.equal(errors.length, 0, errors.join('\n'));

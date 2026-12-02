@@ -18,8 +18,9 @@
     renderDraft();
     if (focus) slotButtons[selected].focus();
   }
-  function chooseColor(color) {
+  function chooseColor(color, focusedSlot = -1) {
     if (game.getState().status !== 'playing') return;
+    if (focusedSlot !== -1) selected = focusedSlot;
     draft[selected] = color;
     // Avancer vers le prochain pion vide ; une proposition complète reste modifiable.
     for (let step = 1; step < 4; step++) {
@@ -27,6 +28,7 @@
       if (draft[next] === null) { selected = next; break; }
     }
     renderDraft();
+    if (focusedSlot !== -1) slotButtons[selected].focus();
     $('feedback').textContent = draft.every(Boolean) ? 'Votre proposition est prête à être validée.' : '';
     $('feedback').classList.remove('error');
   }
@@ -34,6 +36,9 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'slot';
+    button.addEventListener('focus', () => {
+      if (i !== selected) selectSlot(i);
+    });
     button.addEventListener('click', () => selectSlot(i));
     slotButtons.push(button);
     $('slots').append(button);
@@ -120,7 +125,10 @@
   $('new-game').addEventListener('click', async () => { await startGame(); slotButtons[0].focus(); });
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey || game.getState().status !== 'playing') return;
-    if (/^[1-6]$/.test(event.key)) { event.preventDefault(); chooseColor(colors[Number(event.key) - 1]); }
+    if (/^[1-6]$/.test(event.key)) {
+      event.preventDefault();
+      chooseColor(colors[Number(event.key) - 1], slotButtons.indexOf(document.activeElement));
+    }
     else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault(); selectSlot(selected + (event.key === 'ArrowLeft' ? -1 : 1), true);
     } else if (event.key === 'Enter' && (slotButtons.includes(document.activeElement) || paletteButtons.includes(document.activeElement))) {

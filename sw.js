@@ -4,7 +4,7 @@
  */
 'use strict';
 const CACHE_PREFIX = 'code-secret:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v1.1.0';
+const CACHE_NAME = CACHE_PREFIX + 'v1.1.1';
 const APP_FILES = [
   './index.html', './style.css', './game.js', './app.js', './pwa.js',
   './icon.svg', './manifest.webmanifest', './icons/apple-touch-icon.png',
