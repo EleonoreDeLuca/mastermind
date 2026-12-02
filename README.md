@@ -1,6 +1,6 @@
 # Code secret — Mastermind
 
-Jeu solo réalisé avec Codex pour le séminaire sur les technologies émergentes, HEG-Genève. **Jeu v1.1.1 en local**, créé le 11 novembre 2026. L’installation PWA a été ajoutée le 25 novembre 2026. La version du Jalon 1 reste conservée par le tag `jalon-1`.
+Jeu solo réalisé avec Codex pour le séminaire sur les technologies émergentes, HEG-Genève. **Jeu v1.1.1**, créé le 11 novembre 2026. L’installation PWA a été ajoutée le 25 novembre 2026. La version du Jalon 1 reste conservée par le tag `jalon-1`.
 
 - [Dépôt GitHub](https://github.com/EleonoreDeLuca/mastermind) · [Télécharger le projet ZIP](https://github.com/EleonoreDeLuca/mastermind/archive/refs/heads/main.zip).
 - **[Jouer en ligne](https://eleonoredeluca.github.io/mastermind/)** · [Accès à l’API de test](https://eleonoredeluca.github.io/mastermind/?test=1). Publication GitHub Pages activée et vérifiée le **15 novembre 2026**. Le dépôt de code et le site jouable sont deux adresses différentes.
@@ -144,7 +144,9 @@ Le test automatique complémentaire est conservé dans `tests/pwa-browser.cjs` :
 
 Le rapport individuel du J1 a relevé le cas K02 lors du test de l’interface du 1er décembre. Depuis le premier pion, passer au deuxième avec `Tab`, puis appuyer sur `1`. Attendu : la deuxième case reçoit le rouge. Avant la correction, Codex a reproduit l’écart sur la v1.1.0 (`934a6e5`) : la première case recevait le rouge et la deuxième restait vide. Le focus du navigateur pouvait changer sans mettre à jour la case sélectionnée dans le jeu.
 
-Après correction, le même essai place le rouge dans la deuxième case, puis déplace le focus vers la prochaine case vide. Une proposition rouge–bleu–rouge–vert composée et validée au clavier donne un essai et un indice 2/2 contre le code imposé rouge–rouge–bleu–vert. Les deux parcours ont été vérifiés par Codex dans Edge sous Windows via HTTP local, sur la page standard et sur le fichier autonome régénéré. Les contrôles d’intégration donnent 18/18 pour chaque version et les tests du moteur 8/8. Les contrôles locaux du cache et du jeu hors ligne ont également réussi. La v1.1.1 reste à publier et à vérifier sur GitHub Pages.
+Après correction, le même essai place le rouge dans la deuxième case, puis déplace le focus vers la prochaine case vide. Une proposition rouge–bleu–rouge–vert composée et validée au clavier donne un essai et un indice 2/2 contre le code imposé rouge–rouge–bleu–vert. Les deux parcours ont été vérifiés par Codex dans Edge sous Windows via HTTP local, sur la page standard et sur le fichier autonome régénéré. Les contrôles d’intégration donnent 18/18 pour chaque version et les tests du moteur 8/8. Les contrôles locaux du cache et du jeu hors ligne ont également réussi.
+
+La v1.1.1 a été publiée le 2 décembre 2026. Après le déploiement du commit `af7263a`, Codex a rejoué sur GitHub Pages les deux parcours clavier dans Edge sous Windows. Ils réussissent sur la page standard et le fichier autonome, avec 18/18 contrôles d’intégration dans chaque version. Le jeu et l’API ont aussi fonctionné après coupure du réseau dans Edge. Le contrôle de cette version a été effectué sur ordinateur. [Déploiement vérifié](https://github.com/EleonoreDeLuca/mastermind/actions/runs/46866846083)
 
 ## 4. Limites, questions et remises
 
