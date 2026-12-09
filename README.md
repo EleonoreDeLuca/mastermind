@@ -148,6 +148,14 @@ Après correction, le même essai place le rouge dans la deuxième case, puis d�
 
 La v1.1.1 a été publiée le 2 décembre 2026. Après le déploiement du commit `af7263a`, Codex a rejoué sur GitHub Pages les deux parcours clavier dans Edge sous Windows. Ils réussissent sur la page standard et le fichier autonome, avec 18/18 contrôles d’intégration dans chaque version. Le jeu et l’API ont aussi fonctionné après coupure du réseau dans Edge. Le contrôle de cette version a été effectué sur ordinateur. [Déploiement vérifié](https://github.com/EleonoreDeLuca/mastermind/actions/runs/46866846083)
 
+### Atelier 8 — tests d’interface du 9 décembre 2026
+
+Codex a exécuté un testeur Playwright séparé sur le [jeu public v1.1.1](https://eleonoredeluca.github.io/mastermind/) dans Edge 158 sous Windows. **Bilan : 47 parcours réussis, 0 écart observé et 0 parcours non vérifié.** Cela comprend 11 parcours à la souris et 9 au clavier sur ordinateur (1 440 × 1 000), puis 9 pour chacun des trois formats tactiles émulés (390 × 844, 320 × 568 et 768 × 1 024). Le testeur joue avec les commandes visibles et relève les résultats à l’écran.
+
+Le test K02 attendait que `Tab` puis `1` place le rouge dans la deuxième case : c’est bien ce qui s’est passé. À neuf essais, une proposition incomplète a laissé le compteur à neuf, puis le coup exact a déclenché la victoire au dixième. Les captures à 320, 390 et 768 px montrent les quatre pions dans l’ordre attendu et les deux nombres de l’indice lisibles.
+
+Le rapport et ses captures sont conservés dans le projet local du testeur. Un essai tactile de cette version sur appareil physique reste à réaliser dans le cadre de cette série. À 320 px, le numéro de version est masqué : l’afficher faciliterait l’identification du jeu lors d’une démonstration. Le bonus des six permutations de pions reste à réaliser.
+
 ## 4. Limites, questions et remises
 
 - **GitHub Pages :** [site publié](https://eleonoredeluca.github.io/mastermind/) et API vérifiés le 15 novembre sur le même jeu, dans les deux sens. Configuration : Settings → Pages → Deploy from a branch → `main` → `/ (root)`. Après une modification, attendre le déploiement et vérifier la nouvelle version. Les chemins sont relatifs, compatibles avec un sous-dossier de dépôt. L’outil enseignant n’a pas été exécuté.
